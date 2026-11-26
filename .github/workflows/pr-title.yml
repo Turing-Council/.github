@@ -1,11 +1,10 @@
-# Required on every Turing-Council repo by the org ruleset "Protect default branch".
-# Kept generic: any scope is allowed, so it fits every repo.
+# Generic PR title check: any scope is allowed. Copy it into a repo (repo-template has it) and
+# scripts/apply-repo-settings.sh makes it a required check there.
 name: PR Title Check
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, edited, synchronize, reopened]
-  merge_group:
 
 permissions:
   pull-requests: read
@@ -15,8 +14,7 @@ jobs:
     name: PR Title Check
     runs-on: ubuntu-latest
     steps:
-      - if: github.event_name == 'pull_request'
-        uses: amannn/action-semantic-pull-request@v6
+      - uses: amannn/action-semantic-pull-request@v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

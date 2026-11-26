@@ -1,0 +1,30 @@
+# Applies the org baseline (branch ruleset, merge and security settings) to every repo,
+# so new repos are protected within a day without anyone remembering to do it.
+# GitHub Free has no org-level rulesets, hence this job.
+# Needs the org secret ORG_ADMIN_TOKEN: a fine-grained token for Turing-Council with
+# Repository permissions "Administration: read & write" and "Contents: read" on all repositories.
+name: Repo baseline
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Only this repo (empty = all)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Apply baseline
+        env:
+          GH_TOKEN: ${{ secrets.ORG_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::ORG_ADMIN_TOKEN is not set; nothing applied"; exit 0; fi
+          scripts/apply-repo-settings.sh ${{ inputs.repo }}
