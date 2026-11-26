@@ -1,0 +1,24 @@
+name: Bug
+description: Something doesn't work as it should
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Don't paste personal data (names, student numbers, tokens, private screenshots). Security problems go through the repository's Security tab instead.
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Logs, version or environment (optional)
