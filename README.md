@@ -24,3 +24,7 @@ To apply it right away: Actions → Repo baseline → Run workflow, or locally `
 Create it from [**repo-template**](https://github.com/Turing-Council/repo-template) ("Use this template"). It carries the per-repo files: license, `.editorconfig`, Dependabot, release drafter and the PR title check. The baseline job does the rest.
 
 `profile/README.md` is the public org profile.
+
+## Agent skills
+
+[`skills/tc-ops`](skills/tc-ops/SKILL.md) tells AI agents where council things live (Notion, Dokploy, Cloudflare, GitHub), which source wins, what they may change and where to log it. It holds no facts that change, only pointers. Install it by copying the folder to `~/.claude/skills/` (Claude Code) until it is published as a Claude Team org skill. Rules and setup for humans: the Notion page "Agent rules & setup". Change it by PR.
